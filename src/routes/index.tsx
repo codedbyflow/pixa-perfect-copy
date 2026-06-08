@@ -60,6 +60,7 @@ function Index() {
             showBalance={showBalance}
             toggleBalance={() => setShowBalance((v) => !v)}
             balance={balance}
+            onLogout={() => setIsLoggedIn(false)}
           />
         ) : (
           <ExtratoView
@@ -203,10 +204,12 @@ function HomeView({
   showBalance,
   toggleBalance,
   balance,
+  onLogout,
 }: {
   showBalance: boolean;
   toggleBalance: () => void;
   balance: string;
+  onLogout: () => void;
 }) {
   return (
     <>
@@ -225,7 +228,9 @@ function HomeView({
               <Bell size={20} />
               <span className="absolute -top-1 -right-1 w-2 h-2 bg-[#F58220] rounded-full" />
             </div>
-            <LogOut size={20} />
+            <button onClick={onLogout} aria-label="Sair">
+              <LogOut size={20} />
+            </button>
           </div>
         </div>
 
