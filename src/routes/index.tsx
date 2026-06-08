@@ -120,23 +120,23 @@ function LoginView({ onLogin }: { onLogin: () => void }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#005CA9] flex justify-center sm:items-center sm:p-4">
-      <div className="w-full sm:max-w-[420px] bg-[#005CA9] sm:rounded-[2.2rem] overflow-hidden sm:shadow-2xl relative min-h-screen sm:min-h-[750px] flex flex-col text-white">
-        {/* Fake Browser Header (Optional, user might want it removed but I'll keep it cleaner) */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
-          <X size={20} className="text-white/80" />
-          <div className="flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-full text-[12px] text-white/80 font-medium">
+    <div className="min-h-screen bg-white flex justify-center sm:items-center sm:p-4">
+      <div className="w-full sm:max-w-[420px] bg-white sm:rounded-[2.2rem] overflow-hidden sm:shadow-2xl relative min-h-screen sm:min-h-[750px] flex flex-col text-[#005CA9]">
+        {/* Fake Browser Header */}
+        <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200">
+          <X size={20} className="text-slate-500" />
+          <div className="flex items-center gap-1.5 bg-slate-100 px-3 py-1 rounded-full text-[12px] text-slate-500 font-medium">
             <Lock size={12} />
             login.xbank.com.br
           </div>
           <div className="flex items-center gap-3">
-            <Share2 size={18} className="text-white/80" />
-            <MoreVertical size={18} className="text-white/80" />
+            <Share2 size={18} className="text-slate-500" />
+            <MoreVertical size={18} className="text-slate-500" />
           </div>
         </div>
 
-        <div className="flex-1 flex flex-col items-center px-8 pt-12 pb-8">
-          <div className="w-56 h-56 flex items-center justify-center mb-8 p-4">
+        <div className="flex-1 flex flex-col items-center px-8 pt-10 pb-8">
+          <div className="w-72 h-72 flex items-center justify-center mb-6 p-4">
             <img
               src={loginLogoAsset.url}
               alt="Logo"
@@ -145,20 +145,20 @@ function LoginView({ onLogin }: { onLogin: () => void }) {
           </div>
 
           <div className="w-full">
-            <p className="text-white/90 text-[15px] mb-8 leading-relaxed">
+            <p className="text-slate-700 text-[15px] mb-8 leading-relaxed">
               {step === "cpf" 
                 ? 'Informe seu CPF e clique em "Próximo" para continuar:' 
                 : 'Informe sua senha de 6 dígitos:'}
             </p>
 
             <form onSubmit={step === "cpf" ? handleCpfSubmit : handlePasswordSubmit} className="space-y-6">
-              <div className="relative border-b-2 border-white/30 focus-within:border-white transition-colors pb-1">
+              <div className="relative border-b-2 border-[#005CA9]/30 focus-within:border-[#005CA9] transition-colors pb-1">
                 <div className="flex items-center gap-3">
-                  {step === "cpf" ? <User size={20} className="text-white/70" /> : <Lock size={20} className="text-white/70" />}
+                  {step === "cpf" ? <User size={20} className="text-[#005CA9]/70" /> : <Lock size={20} className="text-[#005CA9]/70" />}
                   <input
                     type={step === "cpf" ? "text" : "password"}
                     placeholder={step === "cpf" ? "CPF" : "Senha"}
-                    className="flex-1 bg-transparent border-none outline-none text-white placeholder:text-white/50 py-1"
+                    className="flex-1 bg-transparent border-none outline-none text-slate-800 placeholder:text-slate-400 py-1"
                     value={step === "cpf" ? cpf : password}
                     onChange={(e) => {
                       if (step === "cpf") {
@@ -185,10 +185,10 @@ function LoginView({ onLogin }: { onLogin: () => void }) {
             </form>
 
             <div className="mt-12 text-center space-y-5">
-              <p className="text-[14px] text-white/90">
-                É novo por aqui? <span className="font-bold underline decoration-white/40 underline-offset-4">Cadastre-se</span>
+              <p className="text-[14px] text-slate-700">
+                É novo por aqui? <span className="font-bold underline decoration-[#005CA9]/40 underline-offset-4">Cadastre-se</span>
               </p>
-              <div className="flex items-center justify-center gap-2 text-white/90 text-[14px] font-semibold bg-white/10 py-3 rounded-xl border border-white/5">
+              <div className="flex items-center justify-center gap-2 text-[#005CA9] text-[14px] font-semibold bg-slate-100 py-3 rounded-xl border border-slate-200">
                 <HelpCircle size={18} />
                 Preciso de ajuda
               </div>
