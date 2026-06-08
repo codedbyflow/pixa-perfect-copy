@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import logoAsset from "@/assets/x-logo.png.asset.json";
+import loginLogoAsset from "@/assets/caixa-logo.png.asset.json";
 import {
   Eye,
   EyeOff,
@@ -135,14 +136,13 @@ function LoginView({ onLogin }: { onLogin: () => void }) {
         </div>
 
         <div className="flex-1 flex flex-col items-center px-8 pt-12 pb-8">
-          <div className="w-24 h-24 bg-white rounded-3xl flex items-center justify-center shadow-2xl mb-6 p-4">
+          <div className="w-40 h-40 bg-white rounded-3xl flex items-center justify-center shadow-2xl mb-10 p-5">
             <img
-              src={logoAsset.url}
-              alt="X Bank"
+              src={loginLogoAsset.url}
+              alt="Logo"
               className="w-full h-full object-contain"
             />
           </div>
-          <p className="text-white text-xl font-bold mb-10">Aplicativo X Tem</p>
 
           <div className="w-full">
             <p className="text-white/90 text-[15px] mb-8 leading-relaxed">
