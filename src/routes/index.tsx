@@ -136,7 +136,7 @@ function LoginView({ onLogin }: { onLogin: () => void }) {
         </div>
 
         <div className="flex-1 flex flex-col items-center px-8 pt-12 pb-8">
-          <div className="w-40 h-40 bg-white rounded-3xl flex items-center justify-center shadow-2xl mb-10 p-5">
+          <div className="w-56 h-56 flex items-center justify-center mb-8 p-4">
             <img
               src={loginLogoAsset.url}
               alt="Logo"
