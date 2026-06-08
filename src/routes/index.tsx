@@ -145,24 +145,23 @@ function LoginView({ onLogin }: { onLogin: () => void }) {
           <p className="text-white text-xl font-bold mb-10">Aplicativo X Tem</p>
 
           <div className="w-full">
-            <p className="text-slate-600 text-[15px] mb-8 leading-relaxed">
+            <p className="text-white/90 text-[15px] mb-8 leading-relaxed">
               {step === "cpf" 
                 ? 'Informe seu CPF e clique em "Próximo" para continuar:' 
                 : 'Informe sua senha de 6 dígitos:'}
             </p>
 
             <form onSubmit={step === "cpf" ? handleCpfSubmit : handlePasswordSubmit} className="space-y-6">
-              <div className="relative border-b-2 border-slate-200 focus-within:border-[#F58220] transition-colors pb-1">
+              <div className="relative border-b-2 border-white/30 focus-within:border-white transition-colors pb-1">
                 <div className="flex items-center gap-3">
-                  {step === "cpf" ? <User size={20} className="text-slate-400" /> : <Lock size={20} className="text-slate-400" />}
+                  {step === "cpf" ? <User size={20} className="text-white/70" /> : <Lock size={20} className="text-white/70" />}
                   <input
                     type={step === "cpf" ? "text" : "password"}
                     placeholder={step === "cpf" ? "CPF" : "Senha"}
-                    className="flex-1 bg-transparent border-none outline-none text-slate-800 placeholder:text-slate-400 py-1"
+                    className="flex-1 bg-transparent border-none outline-none text-white placeholder:text-white/50 py-1"
                     value={step === "cpf" ? cpf : password}
                     onChange={(e) => {
                       if (step === "cpf") {
-                        // Basic CPF mask
                         const val = e.target.value.replace(/\D/g, "").slice(0, 11);
                         setCpf(val);
                       } else {
@@ -175,7 +174,7 @@ function LoginView({ onLogin }: { onLogin: () => void }) {
                 </div>
               </div>
 
-              {error && <p className="text-rose-500 text-xs mt-1">{error}</p>}
+              {error && <p className="text-white bg-rose-500/80 px-3 py-1 rounded-md text-xs mt-1">{error}</p>}
 
               <button
                 type="submit"
