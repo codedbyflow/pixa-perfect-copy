@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import logoAsset from "@/assets/x-logo.png.asset.json";
 import {
   Eye,
@@ -23,6 +23,11 @@ import {
   Send,
   ArrowLeft,
   ChevronDown,
+  User,
+  Share2,
+  MoreVertical,
+  X,
+  Lock,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -38,9 +43,14 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [tab, setTab] = useState<"inicio" | "extrato">("inicio");
   const [showBalance, setShowBalance] = useState(false);
   const balance = "5.298,47";
+
+  if (!isLoggedIn) {
+    return <LoginView onLogin={() => setIsLoggedIn(true)} />;
+  }
 
   return (
     <div className="min-h-screen bg-slate-100 flex justify-center sm:items-center sm:p-4">
@@ -50,6 +60,7 @@ function Index() {
             showBalance={showBalance}
             toggleBalance={() => setShowBalance((v) => !v)}
             balance={balance}
+            onLogout={() => setIsLoggedIn(false)}
           />
         ) : (
           <ExtratoView
@@ -82,14 +93,123 @@ function Index() {
   );
 }
 
+function LoginView({ onLogin }: { onLogin: () => void }) {
+  const [step, setStep] = useState<"cpf" | "password">("cpf");
+  const [cpf, setCpf] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  const handleCpfSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (cpf.replace(/\D/g, "") === "31608897850") {
+      setStep("password");
+      setError("");
+    } else {
+      setError("CPF não cadastrado");
+    }
+  };
+
+  const handlePasswordSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (password === "123456") {
+      onLogin();
+    } else {
+      setError("Senha incorreta");
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-100 flex justify-center sm:items-center sm:p-4">
+      <div className="w-full sm:max-w-[420px] bg-white sm:rounded-[2.2rem] overflow-hidden sm:shadow-2xl relative min-h-screen sm:min-h-[750px] flex flex-col">
+        {/* Fake Browser Header */}
+        <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100">
+          <X size={20} className="text-slate-600" />
+          <div className="flex items-center gap-1.5 bg-slate-100 px-3 py-1 rounded-full text-[12px] text-slate-600 font-medium">
+            <Lock size={12} />
+            login2.caixa.gov.br
+          </div>
+          <div className="flex items-center gap-3">
+            <Share2 size={18} className="text-slate-600" />
+            <MoreVertical size={18} className="text-slate-600" />
+          </div>
+        </div>
+
+        <div className="flex-1 flex flex-col items-center px-8 pt-12 pb-8">
+          <img
+            src={logoAsset.url}
+            alt="X Bank"
+            width={120}
+            className="mb-2"
+          />
+          <p className="text-[#005CA9] text-sm font-medium mb-10">Aplicativo X Tem</p>
+
+          <div className="w-full">
+            <p className="text-slate-600 text-[15px] mb-8 leading-relaxed">
+              {step === "cpf" 
+                ? 'Informe seu CPF e clique em "Próximo" para continuar:' 
+                : 'Informe sua senha de 6 dígitos:'}
+            </p>
+
+            <form onSubmit={step === "cpf" ? handleCpfSubmit : handlePasswordSubmit} className="space-y-6">
+              <div className="relative border-b-2 border-slate-200 focus-within:border-[#F58220] transition-colors pb-1">
+                <div className="flex items-center gap-3">
+                  {step === "cpf" ? <User size={20} className="text-slate-400" /> : <Lock size={20} className="text-slate-400" />}
+                  <input
+                    type={step === "cpf" ? "text" : "password"}
+                    placeholder={step === "cpf" ? "CPF" : "Senha"}
+                    className="flex-1 bg-transparent border-none outline-none text-slate-800 placeholder:text-slate-400 py-1"
+                    value={step === "cpf" ? cpf : password}
+                    onChange={(e) => {
+                      if (step === "cpf") {
+                        // Basic CPF mask
+                        const val = e.target.value.replace(/\D/g, "").slice(0, 11);
+                        setCpf(val);
+                      } else {
+                        setPassword(e.target.value.slice(0, 6));
+                      }
+                      setError("");
+                    }}
+                    autoFocus
+                  />
+                </div>
+              </div>
+
+              {error && <p className="text-rose-500 text-xs mt-1">{error}</p>}
+
+              <button
+                type="submit"
+                className="w-full bg-[#F58220] hover:bg-[#e47719] active:scale-[0.98] transition text-white font-semibold py-3.5 rounded-xl shadow-md mt-4"
+              >
+                {step === "cpf" ? "Continuar" : "Entrar"}
+              </button>
+            </form>
+
+            <div className="mt-8 text-center space-y-4">
+              <p className="text-[14px] text-[#005CA9]">
+                É novo por aqui? <span className="font-semibold underline">Cadastre-se</span>
+              </p>
+              <div className="flex items-center justify-center gap-1.5 text-[#005CA9] text-[14px] font-medium">
+                <HelpCircle size={18} />
+                Preciso de ajuda
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function HomeView({
   showBalance,
   toggleBalance,
   balance,
+  onLogout,
 }: {
   showBalance: boolean;
   toggleBalance: () => void;
   balance: string;
+  onLogout: () => void;
 }) {
   return (
     <>
@@ -108,7 +228,9 @@ function HomeView({
               <Bell size={20} />
               <span className="absolute -top-1 -right-1 w-2 h-2 bg-[#F58220] rounded-full" />
             </div>
-            <LogOut size={20} />
+            <button onClick={onLogout} aria-label="Sair">
+              <LogOut size={20} />
+            </button>
           </div>
         </div>
 
