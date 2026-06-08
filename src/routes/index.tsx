@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import logoAsset from "@/assets/x-logo.png.asset.json";
 import {
   Eye,
+  EyeOff,
   Bell,
   HelpCircle,
   LogOut,
@@ -16,12 +18,11 @@ import {
   Menu,
   PiggyBank,
   TrendingUp,
-  FileText,
   Gift,
   ChevronRight,
-  Plus,
   Send,
-  Download,
+  ArrowLeft,
+  ChevronDown,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -37,17 +38,61 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const today = new Date();
-  const dateStr = today.toLocaleDateString("pt-BR", {
-    weekday: "long",
-    day: "2-digit",
-    month: "long",
-  });
-  const formattedDate = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+  const [tab, setTab] = useState<"inicio" | "extrato">("inicio");
+  const [showBalance, setShowBalance] = useState(false);
+  const balance = "5.298,47";
 
   return (
     <div className="min-h-screen bg-slate-100 flex justify-center sm:items-center sm:p-4">
       <div className="w-full sm:max-w-[420px] bg-[#005CA9] sm:rounded-[2.2rem] overflow-hidden sm:shadow-2xl relative pb-24 min-h-screen sm:min-h-0">
+        {tab === "inicio" ? (
+          <HomeView
+            showBalance={showBalance}
+            toggleBalance={() => setShowBalance((v) => !v)}
+            balance={balance}
+          />
+        ) : (
+          <ExtratoView
+            showBalance={showBalance}
+            toggleBalance={() => setShowBalance((v) => !v)}
+            balance={balance}
+            onBack={() => setTab("inicio")}
+          />
+        )}
+
+        {/* Bottom nav */}
+        <div className="absolute bottom-0 left-0 right-0 bg-white border-t border-slate-200 flex items-center justify-around py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))]">
+          <NavItem
+            icon={<Home size={20} />}
+            label="Início"
+            active={tab === "inicio"}
+            onClick={() => setTab("inicio")}
+          />
+          <NavItem
+            icon={<ArrowLeftRight size={20} />}
+            label="Extrato"
+            active={tab === "extrato"}
+            onClick={() => setTab("extrato")}
+          />
+          <NavItem icon={<Wallet size={20} />} label="Cartões" />
+          <NavItem icon={<Menu size={20} />} label="Menu" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function HomeView({
+  showBalance,
+  toggleBalance,
+  balance,
+}: {
+  showBalance: boolean;
+  toggleBalance: () => void;
+  balance: string;
+}) {
+  return (
+    <>
         {/* Top bar */}
         <div className="flex items-center justify-between px-5 pt-7 pb-3">
           <img
@@ -70,33 +115,37 @@ function Index() {
         {/* User row */}
         <div className="px-5 flex items-center gap-3 mt-1">
           <div className="w-11 h-11 rounded-full bg-white/15 ring-2 ring-white/30 flex items-center justify-center text-white font-bold">
-            B
+            D
           </div>
           <div className="text-white flex-1">
             <p className="text-[13px] opacity-90 leading-tight">Olá,</p>
-            <p className="font-semibold text-[17px] leading-tight">Bruno Silva</p>
-            <p className="text-[11px] text-white/70 mt-0.5">{formattedDate}</p>
+            <p className="font-semibold text-[17px] leading-tight">Dilma Paula</p>
+            <p className="text-[11px] text-white/70 mt-0.5">Conta Social Digital • 3880 1288 9802</p>
           </div>
         </div>
 
         {/* Balance */}
         <div className="px-5 mt-5">
-          <div className="flex items-center gap-2 text-white">
+          <button
+            onClick={toggleBalance}
+            className="flex items-center gap-2 text-white group"
+            aria-label="Mostrar/ocultar saldo"
+          >
             <span className="text-sm">R$</span>
-            <span className="text-3xl font-light tracking-widest">••••••</span>
-            <Eye size={18} className="ml-1 opacity-90" />
-          </div>
+            {showBalance ? (
+              <span className="text-3xl font-light tracking-tight">{balance}</span>
+            ) : (
+              <span className="text-3xl font-light tracking-widest">••••••</span>
+            )}
+            {showBalance ? (
+              <EyeOff size={18} className="ml-1 opacity-90" />
+            ) : (
+              <Eye size={18} className="ml-1 opacity-90" />
+            )}
+          </button>
           <p className="text-xs text-white/80 mt-1">
-            Mostrar saldo da conta corrente
+            {showBalance ? "Saldo da conta corrente" : "Toque no olho para mostrar o saldo"}
           </p>
-
-          {/* Quick chips */}
-          <div className="flex gap-2 mt-4 overflow-x-auto no-scrollbar">
-            <Chip icon={<Plus size={14} />} label="Depositar" />
-            <Chip icon={<Send size={14} />} label="Transferir" />
-            <Chip icon={<Download size={14} />} label="Extrato" />
-            <Chip icon={<FileText size={14} />} label="Comprovantes" />
-          </div>
         </div>
 
         {/* Card body */}
@@ -126,18 +175,18 @@ function Index() {
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-[11px] uppercase tracking-wider opacity-80">Cartão de Crédito</p>
-                <p className="text-sm font-semibold mt-1">X Black •••• 4829</p>
+                <p className="text-sm font-semibold mt-1">X Elo •••• 4829</p>
               </div>
               <CreditCard size={26} className="opacity-90" />
             </div>
             <div className="mt-5 flex items-end justify-between">
               <div>
                 <p className="text-[11px] opacity-80">Fatura atual</p>
-                <p className="text-xl font-semibold">R$ 1.247,90</p>
+                <p className="text-xl font-semibold">R$ 249,00</p>
               </div>
               <div className="text-right">
                 <p className="text-[11px] opacity-80">Limite disponível</p>
-                <p className="text-sm font-medium">R$ 8.752,10</p>
+                <p className="text-sm font-medium">R$ 1.501,00 / R$ 1.750,00</p>
               </div>
             </div>
           </div>
@@ -146,29 +195,29 @@ function Index() {
           <SectionHeader title="ÚLTIMAS MOVIMENTAÇÕES" className="mt-7" action="Ver todas" />
           <div className="mt-2 divide-y divide-slate-100">
             <Transaction
+              icon={<CreditCard className="text-[#005CA9]" size={18} />}
+              title="Compra no débito"
+              subtitle="Mercado Barbosa • Hoje"
+              amount="- R$ 20,00"
+            />
+            <Transaction
               icon={<QrCode className="text-[#F58220]" size={18} />}
               title="Pix recebido"
-              subtitle="Maria Souza • Hoje 09:42"
-              amount="+ R$ 250,00"
+              subtitle="Maria Souza • Ontem"
+              amount="+ R$ 150,00"
               positive
             />
             <Transaction
               icon={<Receipt className="text-[#005CA9]" size={18} />}
               title="Pagamento boleto"
-              subtitle="Energia • Ontem"
-              amount="- R$ 187,45"
-            />
-            <Transaction
-              icon={<CreditCard className="text-[#005CA9]" size={18} />}
-              title="Compra no crédito"
-              subtitle="Supermercado XYZ • 06 Jun"
-              amount="- R$ 432,10"
+              subtitle="Energia Elétrica • 06 Jun"
+              amount="- R$ 87,40"
             />
             <Transaction
               icon={<Send className="text-[#005CA9]" size={18} />}
               title="Transferência enviada"
               subtitle="João Pereira • 05 Jun"
-              amount="- R$ 600,00"
+              amount="- R$ 120,00"
             />
           </div>
 
@@ -179,21 +228,131 @@ function Index() {
             </div>
             <div className="flex-1">
               <p className="text-sm font-semibold text-[#003C73]">Crédito pré-aprovado</p>
-              <p className="text-xs text-slate-600">Você tem R$ 5.000 disponível</p>
+              <p className="text-xs text-slate-600">Você tem R$ 2.000 disponível</p>
             </div>
             <ChevronRight className="text-[#F58220]" size={20} />
           </div>
         </div>
+    </>
+  );
+}
 
-        {/* Bottom nav */}
-        <div className="absolute bottom-0 left-0 right-0 bg-white border-t border-slate-200 flex items-center justify-around py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))]">
-          <NavItem icon={<Home size={20} />} label="Início" active />
-          <NavItem icon={<ArrowLeftRight size={20} />} label="Pix" />
-          <NavItem icon={<Wallet size={20} />} label="Cartões" />
-          <NavItem icon={<Menu size={20} />} label="Menu" />
-        </div>
+type ExtratoItem = { label: string; amount: string; positive?: boolean };
+type ExtratoDay = { day: string; weekday: string; items: ExtratoItem[] };
+
+const extratoDays: ExtratoDay[] = [
+  {
+    day: "08",
+    weekday: "seg",
+    items: [
+      { label: "COMPRA DEBITO - MERC BARBOSA", amount: "-R$ 20,00" },
+      { label: "PAG PIX - PADARIA CENTRAL", amount: "-R$ 12,50" },
+      { label: "CRED PIX - MARIA SOUZA", amount: "R$ 150,00", positive: true },
+    ],
+  },
+  {
+    day: "06",
+    weekday: "sáb",
+    items: [
+      { label: "PAG BOLETO - ENERGIA", amount: "-R$ 87,40" },
+      { label: "COMPRA DEBITO - POSTO SHELL", amount: "-R$ 110,00" },
+      { label: "ENVIO TEV - JOÃO PEREIRA", amount: "-R$ 120,00" },
+    ],
+  },
+  {
+    day: "04",
+    weekday: "qui",
+    items: [
+      { label: "COMPRA DEBITO - FARMÁCIA SP", amount: "-R$ 34,90" },
+      { label: "CRED TEV - SALÁRIO", amount: "R$ 2.150,00", positive: true },
+    ],
+  },
+  {
+    day: "02",
+    weekday: "ter",
+    items: [
+      { label: "DEB ELO - NETFLIX", amount: "-R$ 39,90" },
+      { label: "COMPRA DEBITO - LOJAS AMERICANAS", amount: "-R$ 78,30" },
+      { label: "CRED PIX - ANA LIMA", amount: "R$ 50,00", positive: true },
+    ],
+  },
+];
+
+function ExtratoView({
+  showBalance,
+  toggleBalance,
+  balance,
+  onBack,
+}: {
+  showBalance: boolean;
+  toggleBalance: () => void;
+  balance: string;
+  onBack: () => void;
+}) {
+  return (
+    <>
+      {/* Header */}
+      <div className="flex items-center gap-4 px-5 pt-7 pb-4 text-white">
+        <button onClick={onBack} aria-label="Voltar">
+          <ArrowLeft size={22} />
+        </button>
+        <h1 className="text-lg font-semibold">Extrato</h1>
       </div>
-    </div>
+
+      {/* Balance card */}
+      <div className="mx-5 rounded-xl bg-[#0070C9] border border-white/15 px-4 py-3 flex items-center gap-3">
+        <button onClick={toggleBalance} className="text-white" aria-label="Mostrar/ocultar saldo">
+          {showBalance ? <EyeOff size={20} /> : <Eye size={20} />}
+        </button>
+        <div className="flex-1 text-white">
+          <p className="text-sm font-medium">
+            {showBalance ? `R$ ${balance}` : "Mostrar Saldo"}
+          </p>
+        </div>
+        <div className="text-right text-white">
+          <p className="text-[11px] font-semibold">3880 1288 9802</p>
+          <p className="text-[10px] opacity-80">Conta Social Digital</p>
+        </div>
+        <ChevronDown size={18} className="text-white/80" />
+      </div>
+
+      {/* Period tabs */}
+      <div className="px-5 mt-4 flex items-center gap-2 text-white text-[12px] overflow-x-auto no-scrollbar">
+        <span className="shrink-0 opacity-70">ABR/2026</span>
+        <span className="shrink-0 opacity-70">MAI/2026</span>
+        <span className="shrink-0 bg-black text-white rounded-full px-3 py-1 font-semibold">
+          ÚLTIMOS 30 DIAS
+        </span>
+        <span className="shrink-0 opacity-70">FUTURO</span>
+      </div>
+
+      {/* List */}
+      <div className="mt-4 bg-white rounded-t-[2rem] px-5 pt-5 pb-8">
+        {extratoDays.map((d, di) => (
+          <div key={di} className="flex gap-4 pb-2">
+            <div className="w-9 shrink-0 flex flex-col items-center pt-1">
+              <span className="text-sm font-semibold text-slate-800 leading-none">{d.day}</span>
+              <span className="text-[10px] text-slate-500 mt-0.5">{d.weekday}</span>
+              <div className="w-px flex-1 bg-slate-200 mt-2" />
+            </div>
+            <div className="flex-1 divide-y divide-slate-100">
+              {d.items.map((it, ii) => (
+                <div key={ii} className="flex items-center justify-between py-3">
+                  <p className="text-[12px] text-slate-700 pr-3 leading-tight">{it.label}</p>
+                  <p
+                    className={`text-sm font-semibold whitespace-nowrap ${
+                      it.positive ? "text-emerald-600" : "text-rose-600"
+                    }`}
+                  >
+                    {it.amount}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </>
   );
 }
 
@@ -277,13 +436,16 @@ function NavItem({
   icon,
   label,
   active,
+  onClick,
 }: {
   icon: React.ReactNode;
   label: string;
   active?: boolean;
+  onClick?: () => void;
 }) {
   return (
     <button
+      onClick={onClick}
       className={`flex flex-col items-center gap-1 px-3 ${
         active ? "text-[#F58220]" : "text-slate-500"
       }`}
