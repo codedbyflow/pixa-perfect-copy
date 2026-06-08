@@ -178,17 +178,17 @@ function LoginView({ onLogin }: { onLogin: () => void }) {
 
               <button
                 type="submit"
-                className="w-full bg-[#F58220] hover:bg-[#e47719] active:scale-[0.98] transition text-white font-semibold py-3.5 rounded-xl shadow-md mt-4"
+                className="w-full bg-[#F58220] hover:bg-[#e47719] active:scale-[0.98] transition text-white font-bold py-4 rounded-2xl shadow-lg mt-4 uppercase tracking-wider"
               >
-                {step === "cpf" ? "Continuar" : "Entrar"}
+                {step === "cpf" ? "Próximo" : "Entrar"}
               </button>
             </form>
 
-            <div className="mt-8 text-center space-y-4">
-              <p className="text-[14px] text-[#005CA9]">
-                É novo por aqui? <span className="font-semibold underline">Cadastre-se</span>
+            <div className="mt-12 text-center space-y-5">
+              <p className="text-[14px] text-white/90">
+                É novo por aqui? <span className="font-bold underline decoration-white/40 underline-offset-4">Cadastre-se</span>
               </p>
-              <div className="flex items-center justify-center gap-1.5 text-[#005CA9] text-[14px] font-medium">
+              <div className="flex items-center justify-center gap-2 text-white/90 text-[14px] font-semibold bg-white/10 py-3 rounded-xl border border-white/5">
                 <HelpCircle size={18} />
                 Preciso de ajuda
               </div>
