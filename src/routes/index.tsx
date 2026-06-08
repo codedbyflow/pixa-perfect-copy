@@ -119,29 +119,30 @@ function LoginView({ onLogin }: { onLogin: () => void }) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 flex justify-center sm:items-center sm:p-4">
-      <div className="w-full sm:max-w-[420px] bg-white sm:rounded-[2.2rem] overflow-hidden sm:shadow-2xl relative min-h-screen sm:min-h-[750px] flex flex-col">
-        {/* Fake Browser Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100">
-          <X size={20} className="text-slate-600" />
-          <div className="flex items-center gap-1.5 bg-slate-100 px-3 py-1 rounded-full text-[12px] text-slate-600 font-medium">
+    <div className="min-h-screen bg-[#005CA9] flex justify-center sm:items-center sm:p-4">
+      <div className="w-full sm:max-w-[420px] bg-[#005CA9] sm:rounded-[2.2rem] overflow-hidden sm:shadow-2xl relative min-h-screen sm:min-h-[750px] flex flex-col text-white">
+        {/* Fake Browser Header (Optional, user might want it removed but I'll keep it cleaner) */}
+        <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
+          <X size={20} className="text-white/80" />
+          <div className="flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-full text-[12px] text-white/80 font-medium">
             <Lock size={12} />
-            login2.caixa.gov.br
+            login.xbank.com.br
           </div>
           <div className="flex items-center gap-3">
-            <Share2 size={18} className="text-slate-600" />
-            <MoreVertical size={18} className="text-slate-600" />
+            <Share2 size={18} className="text-white/80" />
+            <MoreVertical size={18} className="text-white/80" />
           </div>
         </div>
 
         <div className="flex-1 flex flex-col items-center px-8 pt-12 pb-8">
-          <img
-            src={logoAsset.url}
-            alt="X Bank"
-            width={120}
-            className="mb-2"
-          />
-          <p className="text-[#005CA9] text-sm font-medium mb-10">Aplicativo X Tem</p>
+          <div className="w-24 h-24 bg-white rounded-3xl flex items-center justify-center shadow-2xl mb-6 p-4">
+            <img
+              src={logoAsset.url}
+              alt="X Bank"
+              className="w-full h-full object-contain"
+            />
+          </div>
+          <p className="text-white text-xl font-bold mb-10">Aplicativo X Tem</p>
 
           <div className="w-full">
             <p className="text-slate-600 text-[15px] mb-8 leading-relaxed">
