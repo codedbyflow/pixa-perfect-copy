@@ -47,7 +47,7 @@ function Index() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [tab, setTab] = useState<"inicio" | "extrato">("inicio");
   const [showBalance, setShowBalance] = useState(false);
-  const balance = "5.298,47";
+  const balance = "4.875,00";
 
   if (!isLoggedIn) {
     return <LoginView onLogin={() => setIsLoggedIn(true)} />;
