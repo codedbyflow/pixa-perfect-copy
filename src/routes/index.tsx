@@ -29,6 +29,7 @@ import {
   MoreVertical,
   X,
   Lock,
+  Pencil,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
