@@ -206,13 +206,17 @@ function HomeView({
   showBalance,
   toggleBalance,
   balance,
+  setBalance,
   onLogout,
 }: {
   showBalance: boolean;
   toggleBalance: () => void;
   balance: string;
+  setBalance: (val: string) => void;
   onLogout: () => void;
 }) {
+  const [editingBalance, setEditingBalance] = useState(false);
+  const [editValue, setEditValue] = useState(balance);
   return (
     <>
         {/* Top bar */}
