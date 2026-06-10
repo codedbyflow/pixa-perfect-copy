@@ -29,6 +29,7 @@ import {
   MoreVertical,
   X,
   Lock,
+  Pencil,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -47,7 +48,7 @@ function Index() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [tab, setTab] = useState<"inicio" | "extrato">("inicio");
   const [showBalance, setShowBalance] = useState(false);
-  const balance = "4.875,00";
+  const [balance, setBalance] = useState("4.483,00");
 
   if (!isLoggedIn) {
     return <LoginView onLogin={() => setIsLoggedIn(true)} />;
@@ -61,6 +62,7 @@ function Index() {
             showBalance={showBalance}
             toggleBalance={() => setShowBalance((v) => !v)}
             balance={balance}
+            setBalance={setBalance}
             onLogout={() => setIsLoggedIn(false)}
           />
         ) : (
@@ -204,13 +206,17 @@ function HomeView({
   showBalance,
   toggleBalance,
   balance,
+  setBalance,
   onLogout,
 }: {
   showBalance: boolean;
   toggleBalance: () => void;
   balance: string;
+  setBalance: (val: string) => void;
   onLogout: () => void;
 }) {
+  const [editingBalance, setEditingBalance] = useState(false);
+  const [editValue, setEditValue] = useState(balance);
   return (
     <>
         {/* Top bar */}
@@ -248,23 +254,53 @@ function HomeView({
 
         {/* Balance */}
         <div className="px-5 mt-5">
-          <button
-            onClick={toggleBalance}
-            className="flex items-center gap-2 text-white group"
-            aria-label="Mostrar/ocultar saldo"
-          >
+          <div className="flex items-center gap-2 text-white">
             <span className="text-sm">R$</span>
-            {showBalance ? (
+            {editingBalance ? (
+              <input
+                type="text"
+                value={editValue}
+                onChange={(e) => setEditValue(e.target.value)}
+                onBlur={() => {
+                  setBalance(editValue);
+                  setEditingBalance(false);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    setBalance(editValue);
+                    setEditingBalance(false);
+                  }
+                }}
+                autoFocus
+                className="bg-transparent border-b border-white/50 outline-none text-3xl font-light tracking-tight w-40"
+              />
+            ) : showBalance ? (
               <span className="text-3xl font-light tracking-tight">{balance}</span>
             ) : (
               <span className="text-3xl font-light tracking-widest">••••••</span>
             )}
-            {showBalance ? (
-              <EyeOff size={18} className="ml-1 opacity-90" />
-            ) : (
-              <Eye size={18} className="ml-1 opacity-90" />
-            )}
-          </button>
+            <button
+              onClick={() => {
+                setEditValue(balance);
+                setEditingBalance(true);
+              }}
+              className="ml-1 p-1 rounded-full hover:bg-white/20 transition"
+              aria-label="Editar saldo"
+            >
+              <Pencil size={16} className="opacity-90" />
+            </button>
+            <button
+              onClick={toggleBalance}
+              className="ml-1 p-1 rounded-full hover:bg-white/20 transition"
+              aria-label="Mostrar/ocultar saldo"
+            >
+              {showBalance ? (
+                <EyeOff size={18} className="opacity-90" />
+              ) : (
+                <Eye size={18} className="opacity-90" />
+              )}
+            </button>
+          </div>
           <p className="text-xs text-white/80 mt-1">
             {showBalance ? "Saldo da conta corrente" : "Toque no olho para mostrar o saldo"}
           </p>
