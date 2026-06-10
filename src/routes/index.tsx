@@ -62,6 +62,7 @@ function Index() {
             showBalance={showBalance}
             toggleBalance={() => setShowBalance((v) => !v)}
             balance={balance}
+            setBalance={setBalance}
             onLogout={() => setIsLoggedIn(false)}
           />
         ) : (
